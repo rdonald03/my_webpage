@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About · Ryan Donald</title>
-  <meta name="description" content="About Ryan Donald.">
+  <meta name="description" content="I'm Ryan, a Computational Sciences student at Capilano University.">
 
   <!-- Link preview: the card shown when this page is shared (LinkedIn, iMessage, Slack, X, ...).
        The title and description come from here; the image is images/share/preview.jpg (1200 x 630). -->
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ryan Donald">
   <meta property="og:title" content="About · Ryan Donald">
-  <meta property="og:description" content="About Ryan Donald.">
+  <meta property="og:description" content="I'm Ryan, a Computational Sciences student at Capilano University.">
   <meta property="og:url" content="https://rdonald.ca/about">
   <meta property="og:image" content="https://rdonald.ca/images/share/preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -241,11 +241,46 @@
     }
     .js .quote .word.is-lit { color: var(--text); }
 
-    .quote-by {
-      margin-top: 1.5rem;
-      color: var(--muted);
-      font-size: 0.9rem;
+    /* ---------- Small headings inside a block of text (e.g. each job) ---------- */
+    .body h3 {
+      margin: 2em 0 0.5em;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
     }
+    .body h3:first-child { margin-top: 0; }
+
+    /* ---------- Featured project: a highlighted paragraph with a link ---------- */
+    .feature {
+      margin-block: 1.75em;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--band);
+    }
+
+    .feature-label {
+      margin-bottom: 0.6rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .feature-link {
+      display: inline-flex;
+      gap: 0.5em;
+      margin-top: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 0.2s ease;
+    }
+    .feature-link span { transition: transform 0.25s ease; }
+    .feature-link:hover,
+    .feature-link:focus-visible { border-bottom-color: var(--accent); outline: none; }
+    .feature-link:hover span,
+    .feature-link:focus-visible span { transform: translateX(4px); }
 
     /* ---------- Two images side by side, the second one set lower ---------- */
     .pair {
@@ -275,13 +310,13 @@
 
     /* ---------- Small screens: a few touches so the stacked layout still has rhythm ---------- */
     @media (max-width: 860px) {
-      .bg-media { width: 78%; margin-left: auto; }  /* tall image sits to the right */
+      .studies-media { width: 78%; margin-left: auto; }  /* tall image sits to the right */
       .intro-media { width: 88%; }
     }
 
     /* ---------- Wide screens: place blocks on the 12-column grid ---------- */
     @media (min-width: 861px) {
-      /* Introduction */
+      /* Intro */
       .intro .label    { grid-column: 1 / 4; padding-top: 0.9rem; }
       .intro .lead     { grid-column: 4 / 13; }
       .intro-media     { grid-column: 1 / 6; margin-top: clamp(2rem, 8vh, 6rem); }
@@ -290,20 +325,26 @@
       /* Full-width image: wider shape on big screens */
       .wide .media     { --ratio: 21 / 9; }
 
-      /* Background: tall image on the right spans the heading and the text */
-      .background .label   { grid-column: 1 / 4; grid-row: 1; padding-top: 0.75rem; }
-      .background .heading { grid-column: 4 / 9; grid-row: 1; }
-      .bg-text             { grid-column: 4 / 9; grid-row: 2; }
-      .bg-media            { grid-column: 9 / 13; grid-row: 1 / 3; margin-top: clamp(3rem, 10vh, 7rem); }
+      /* Studies: tall image on the right spans the heading and the text */
+      .studies .label   { grid-column: 1 / 4; grid-row: 1; padding-top: 0.75rem; }
+      .studies .heading { grid-column: 4 / 9; grid-row: 1; }
+      .studies-text     { grid-column: 4 / 9; grid-row: 2; }
+      .studies-media    { grid-column: 9 / 13; grid-row: 1 / 3; margin-top: clamp(3rem, 10vh, 7rem); }
 
       /* Quote */
       .quote-block     { grid-column: 2 / 12; }
 
-      /* Now: images on the left, text on the right */
-      .now .label      { grid-column: 1 / 4; padding-top: 0.75rem; }
-      .now .heading    { grid-column: 4 / 11; }
-      .pair            { grid-column: 1 / 7; }
-      .now-text        { grid-column: 8 / 12; align-self: center; }
+      /* Work: images on the left, text on the right */
+      .work .label     { grid-column: 1 / 4; padding-top: 0.75rem; }
+      .work .heading   { grid-column: 4 / 11; }
+      .work .pair      { grid-column: 1 / 7; }
+      .work-text       { grid-column: 8 / 12; align-self: center; }
+
+      /* Personal: text on the left, images on the right */
+      .personal .label   { grid-column: 1 / 4; padding-top: 0.75rem; }
+      .personal .heading { grid-column: 4 / 11; }
+      .personal-text     { grid-column: 4 / 8; align-self: center; }
+      .personal .pair    { grid-column: 8 / 13; }
 
       /* Contact */
       .contact .label  { grid-column: 1 / 4; padding-top: 1.25rem; }
@@ -322,6 +363,9 @@
       }
 
       .media-inner { transform: scale(1.14); }   /* no parallax drift */
+      .feature-link span { transition: none; }
+      .feature-link:hover span,
+      .feature-link:focus-visible span { transform: none; }
       .js .quote .word { color: var(--text); }   /* quote fully lit */
       .progress { display: none; }
     }
@@ -382,46 +426,39 @@
 
     <div class="hero">
       <h1 class="title" id="title">About</h1>
-      <p class="tagline fade-in">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <p class="tagline fade-in">Computational Sciences student at Capilano University.</p>
     </div>
   </header>
 
   <!-- ============ CONTENT ============ -->
   <main>
 
-    <!-- ---------- 01 Introduction: big opening line, portrait photo + text ---------- -->
+    <!-- ---------- 01 Intro: opening line, portrait photo + text ---------- -->
     <section class="section intro">
       <div class="wrap grid">
-        <p class="label reveal">01 — Introduction</p>
+        <p class="label reveal">01 — Intro</p>
 
         <p class="lead reveal" style="--delay: 0.1s;">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-          incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-          exercitation ullamco laboris.
+          I'm Ryan, a Computational Sciences student at Capilano University.
         </p>
 
         <figure class="media intro-media reveal-media" data-parallax
                 style="--ratio: 4 / 5; --tone: linear-gradient(160deg, #4b5560, #1f242a);">
           <div class="media-frame">
             <div class="media-inner">
-              <img src="images/about/about-01.jpg" alt="Photo 1"
+              <img src="images/about/about-01.jpg" alt="Ryan in sunglasses, sitting on a stool"
                    loading="lazy" onerror="this.classList.add('is-missing')">
             </div>
             <span class="media-label">about-01.jpg · 4:5</span>
           </div>
-          <figcaption class="caption">Lorem ipsum — 2025</figcaption>
         </figure>
 
         <div class="body intro-text reveal">
           <p>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-            nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-            officia deserunt mollit anim id est laborum.
-          </p>
-          <p>
-            Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-            laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-            architecto beatae vitae dicta sunt explicabo.
+            I'm in the final stretch of my BSc, with a concentration in Computational Sciences.
+            Rather than focusing purely on computer science, this program applies its techniques to
+            the real world, using programming and quantitative methods to answer scientific questions
+            across a wide range of fields.
           </p>
         </div>
       </div>
@@ -433,50 +470,59 @@
               style="--tone: linear-gradient(170deg, #5a4a3c, #241d18);">
         <div class="media-frame">
           <div class="media-inner">
-            <img src="images/about/about-02.jpg" alt="Photo 2"
+            <img src="images/about/about-02.jpg" alt="Ryan and three friends on skis, with a snow-capped mountain and a chairlift behind them"
                  loading="lazy" onerror="this.classList.add('is-missing')">
           </div>
           <span class="media-label">about-02.jpg · 21:9 (4:3 on phones)</span>
         </div>
-        <figcaption class="caption">Lorem ipsum dolor — 2024</figcaption>
       </figure>
     </section>
 
-    <!-- ---------- 02 Background: heading + text, tall photo on the right ---------- -->
-    <section class="section background">
+    <!-- ---------- 02 Studies: heading + text, tall photo on the right ---------- -->
+    <section class="section studies">
       <div class="wrap grid">
-        <p class="label reveal">02 — Background</p>
+        <p class="label reveal">02 — Studies</p>
 
-        <h2 class="heading reveal" style="--delay: 0.1s;">Lorem ipsum dolor sit amet, consectetur.</h2>
+        <h2 class="heading reveal" style="--delay: 0.1s;">Skills &amp; projects</h2>
 
-        <div class="body bg-text reveal" style="--delay: 0.2s;">
+        <div class="body studies-text reveal" style="--delay: 0.2s;">
           <p>
-            Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-            consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro
-            quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.
+            Throughout my program, I've built a broad set of skills: I work proficiently with both
+            Python and SQL, use GIS for spatial data, and rely on statistical methods in nearly
+            everything I do. I've put these skills to use in plenty of personal projects, from
+            creating automated data collection programs to machine learning models, along with data
+            analysis using both code and traditional statistics.
           </p>
+
+          <!-- Featured project -->
+          <div class="feature">
+            <p class="feature-label">Featured project</p>
+            <p>
+              My largest project is a computer vision system that automatically detects and monitors
+              nesting European starlings. I used frame differencing to extract high-motion frames from
+              over 200 hours of varied footage, built and labelled training, validation and test sets,
+              trained a custom object detection model, and paired it with post-processing logic that
+              identifies arrivals and departures.
+            </p>
+            <a class="feature-link" href="/starling-behaviour">Read the full project write-up <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
           <p>
-            Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-            laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure
-            reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.
-          </p>
-          <p>
-            At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-            voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint
-            occaecati cupiditate non provident.
+            With LLMs and generative AI advancing faster than ever, I've made a point of keeping my
+            skills current. I have a strong understanding of how to use these models effectively,
+            while also being aware of when they fall short and when not to rely on them.
           </p>
         </div>
 
-        <figure class="media bg-media reveal-media" data-parallax
+        <figure class="media studies-media reveal-media" data-parallax
                 style="--ratio: 2 / 3; --tone: linear-gradient(160deg, #3f4d45, #1b221e);">
           <div class="media-frame">
             <div class="media-inner">
-              <img src="images/about/about-03.jpg" alt="Photo 3"
+              <img src="images/about/about-03.jpg" alt="A starling at a nest box, detected by the computer vision system"
                    loading="lazy" onerror="this.classList.add('is-missing')">
             </div>
             <span class="media-label">about-03.jpg · 2:3</span>
           </div>
-          <figcaption class="caption">Lorem ipsum — 2023</figcaption>
         </figure>
       </div>
     </section>
@@ -486,69 +532,108 @@
       <div class="wrap grid">
         <figure class="quote-block reveal">
           <blockquote class="quote" data-highlight>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua.
+            Rather than focusing purely on computer science, this program applies its techniques to
+            the real world.
           </blockquote>
-          <figcaption class="quote-by">— Lorem Ipsum</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ---------- 03 Now: two photos on the left, text on the right ---------- -->
-    <section class="section now">
+    <!-- ---------- 03 Work: two photos on the left, text on the right ---------- -->
+    <section class="section work">
       <div class="wrap grid">
-        <p class="label reveal">03 — Now</p>
+        <p class="label reveal">03 — Work</p>
 
-        <h2 class="heading reveal" style="--delay: 0.1s;">Ut enim ad minim veniam, quis nostrud.</h2>
+        <h2 class="heading reveal" style="--delay: 0.1s;">Outside the classroom</h2>
 
         <div class="pair">
           <figure class="media reveal-media" data-parallax
                   style="--ratio: 3 / 4; --tone: linear-gradient(160deg, #5b5148, #26221f);">
             <div class="media-frame">
               <div class="media-inner">
-                <img src="images/about/about-04.jpg" alt="Photo 4"
+                <img src="images/about/about-04.jpg" alt="A ride-on mower on a trailer behind a work truck"
                      loading="lazy" onerror="this.classList.add('is-missing')">
               </div>
               <span class="media-label">about-04.jpg · 3:4</span>
             </div>
-            <figcaption class="caption">Lorem — 2025</figcaption>
           </figure>
 
           <figure class="media reveal-media" data-parallax
                   style="--ratio: 3 / 4; --tone: linear-gradient(160deg, #464660, #1e1e2a); --delay: 0.15s;">
             <div class="media-frame">
               <div class="media-inner">
-                <img src="images/about/about-05.jpg" alt="Photo 5"
+                <img src="images/about/about-05.jpg" alt="The bridge of a BC Ferries vessel, looking out over the water"
                      loading="lazy" onerror="this.classList.add('is-missing')">
               </div>
               <span class="media-label">about-05.jpg · 3:4</span>
             </div>
-            <figcaption class="caption">Ipsum — 2025</figcaption>
           </figure>
         </div>
 
-        <div class="body now-text reveal">
+        <div class="body work-text reveal">
+          <h3>District of North Vancouver</h3>
           <p>
-            Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe
-            eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum
-            rerum hic tenetur a sapiente delectus.
+            Since 2024, I've worked a few different positions at the District of North Vancouver,
+            primarily on the grass crews that maintain the parks, fields and pathways the community
+            uses every day. I take on both leading and team member roles, depending on the job. It's
+            early-morning, hands-on work, rain or shine, and a welcome counterbalance to the time I
+            spend indoors for my studies.
           </p>
+
+          <h3>BC Ferries</h3>
           <p>
-            Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus
-            id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor
-            repellendus.
+            Before this, I worked as a crew member aboard a BC Ferries vessel, taking on-call shifts
+            that could be scheduled as early as 3 a.m. There I gained experience in managing large
+            groups of passengers, following safety procedures and working as part of a team.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- ---------- 04 Contact ---------- -->
+    <!-- ---------- 04 Personal: text on the left, two photos on the right ---------- -->
+    <section class="section personal">
+      <div class="wrap grid">
+        <p class="label reveal">04 — Personal</p>
+
+        <h2 class="heading reveal" style="--delay: 0.1s;">Travel &amp; the outdoors</h2>
+
+        <div class="body personal-text reveal">
+          <p>
+            When I'm not working or studying, I love to travel and get outdoors. Over the past few
+            years I've been fortunate enough to travel to a few different countries, from skiing in
+            Japan to taking it easy across Europe.
+          </p>
+        </div>
+
+        <div class="pair">
+          <figure class="media reveal-media" data-parallax style="--ratio: 3 / 4;">
+            <div class="media-frame">
+              <div class="media-inner">
+                <img src="images/full/photo-03.jpg" alt="Niseko, Japan — 2026"
+                     loading="lazy" onerror="this.classList.add('is-missing')">
+              </div>
+            </div>
+          </figure>
+
+          <figure class="media reveal-media" data-parallax style="--ratio: 3 / 4; --delay: 0.15s;">
+            <div class="media-frame">
+              <div class="media-inner">
+                <img src="images/full/photo-02.jpg" alt="Agay, France — 2023"
+                     loading="lazy" onerror="this.classList.add('is-missing')">
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 05 Contact ---------- -->
     <section class="section contact">
       <div class="wrap grid">
-        <p class="label reveal">04 — Contact</p>
+        <p class="label reveal">05 — Contact</p>
 
         <div class="contact-body reveal" style="--delay: 0.1s;">
-          <p class="body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <p class="body">Want to talk about a project or an opportunity, or just say hi? My inbox is open.</p>
           <p style="margin-top: 1.5rem;">
             <a class="contact-link" href="mailto:ryandonaldrjd@gmail.com">ryandonaldrjd@gmail.com <span aria-hidden="true">&rarr;</span></a>
           </p>
@@ -563,9 +648,6 @@
     <p>&copy; <span id="year">2026</span> Ryan Donald</p>
 
     <ul class="footer-links">
-      <!-- GitHub link (not shown yet)
-      <li><a href="https://github.com/rdonald03" target="_blank" rel="noopener">GitHub</a></li>
-      -->
       <li><a href="mailto:ryandonaldrjd@gmail.com">Email</a></li>
     </ul>
   </footer>

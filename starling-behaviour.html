@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Starling Behaviour · Ryan Donald</title>
-  <meta name="description" content="Computer Vision for Detecting and Monitoring European Starling Behaviour — a research project by Ryan Donald.">
+  <meta name="description" content="A computer vision pipeline that detects European starlings in nest-box video and timestamps their arrivals and departures. SCI400 project, Capilano University.">
 
   <!-- Link preview: the card shown when this page is shared (LinkedIn, iMessage, Slack, X, ...).
-       The title and description come from here; the image is images/share/preview.jpg (1200 x 630). -->
+       The title and description come from here; the image is this project's share.jpg (1200 x 630). -->
   <link rel="canonical" href="https://rdonald.ca/starling-behaviour">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ryan Donald">
   <meta property="og:title" content="Starling Behaviour · Ryan Donald">
-  <meta property="og:description" content="Computer Vision for Detecting and Monitoring European Starling Behaviour — a research project by Ryan Donald.">
+  <meta property="og:description" content="A computer vision pipeline that detects European starlings in nest-box video and timestamps their arrivals and departures. SCI400 project, Capilano University.">
   <meta property="og:url" content="https://rdonald.ca/starling-behaviour">
-  <meta property="og:image" content="https://rdonald.ca/images/share/preview.jpg">
+  <meta property="og:image" content="https://rdonald.ca/images/projects/starling-behaviour/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ryan Donald, rdonald.ca">
+  <meta property="og:image:alt" content="A starling on a nest box, detected by the system">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Tab icon: "RD" in a circle (same files as the homepage) -->
@@ -105,23 +105,24 @@
 
       <!-- Key facts -->
       <dl class="facts fade">
-        <div><dt>Year</dt><dd>20XX</dd></div>
-        <div><dt>Role</dt><dd>Lorem ipsum dolor</dd></div>
-        <div><dt>Institution</dt><dd>Lorem ipsum University</dd></div>
-        <div><dt>Methods</dt><dd>Lorem ipsum, dolor sit, amet consectetur</dd></div>
-        <div><dt>Tools</dt><dd>Lorem · Ipsum · Dolor</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Student researcher (SCI400 independent project)</dd></div>
+        <div><dt>Institution</dt><dd>Capilano University</dd></div>
+        <div><dt>Methods</dt><dd>Object detection (YOLO11), linking birds frame to frame, rule-based detection of arrivals and departures</dd></div>
+        <div><dt>Tools</dt><dd>Python, Ultralytics YOLO11, OpenCV, CVAT, Google Colab, PySide6</dd></div>
       </dl>
 
       <!-- Large opening image -->
       <figure class="media lead-figure figure fade">
-        <div class="media-frame" style="--tone: linear-gradient(160deg, #46404f, #1c1a22);">
+        <div class="media-frame" style="--ratio: 1920 / 931; --tone: linear-gradient(160deg, #46404f, #1c1a22);">
           <div class="media-inner">
-            <img src="images/projects/starling-behaviour/fig-01.jpg" alt="Figure 1"
+            <img src="images/projects/starling-behaviour/fig-01.jpg"
+                 alt="A starling on the roof of a nest box, outlined in blue and labelled bird 0.84, with the nest hole outlined in yellow and running counts of arrivals and departures in the corner"
                  onerror="this.classList.add('is-missing')">
           </div>
-          <span class="media-label">fig-01.jpg · 21:9 (16:9 on phones)</span>
+          <span class="media-label">fig-01.jpg</span>
         </div>
-        <figcaption><b>Figure 1.</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</figcaption>
+        <figcaption><b>Figure 1.</b> The system running on nest-box footage: a detected bird (blue), the marked nest hole (yellow), and running counts of arrivals and departures.</figcaption>
       </figure>
 
       <div class="project-layout">
@@ -131,15 +132,12 @@
           <div class="toc-inner">
             <p class="toc-title">Contents</p>
             <ol>
-              <li><a href="#abstract"><span class="toc-num">&ndash;</span>Abstract</a></li>
-              <li><a href="#background"><span class="toc-num">01</span>Background</a></li>
+              <li><a href="#introduction"><span class="toc-num">01</span>Introduction</a></li>
               <li><a href="#study-system"><span class="toc-num">02</span>Study system</a></li>
-              <li><a href="#data"><span class="toc-num">03</span>Data collection</a></li>
+              <li><a href="#data"><span class="toc-num">03</span>Data set</a></li>
               <li><a href="#methods"><span class="toc-num">04</span>Methods</a></li>
               <li><a href="#results"><span class="toc-num">05</span>Results</a></li>
-              <li><a href="#discussion"><span class="toc-num">06</span>Discussion</a></li>
-              <li><a href="#future-work"><span class="toc-num">07</span>Limitations &amp; future work</a></li>
-              <li><a href="#acknowledgements"><span class="toc-num">&ndash;</span>Acknowledgements</a></li>
+              <li><a href="#future-work"><span class="toc-num">06</span>Limitations &amp; future work</a></li>
               <li><a href="#references"><span class="toc-num">&ndash;</span>References</a></li>
             </ol>
           </div>
@@ -148,34 +146,31 @@
         <!-- The write-up -->
         <article class="article">
 
-          <section id="abstract" class="abstract fade">
-            <span class="section-num">Abstract</span>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-              ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-              laboris nisi ut aliquip ex ea commodo consequat.
-            </p>
-          </section>
-
-          <section id="background" class="fade">
+          <section id="introduction" class="fade">
             <span class="section-num">01</span>
-            <h2>Background</h2>
+            <h2>Introduction</h2>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante
-              venenatis dapibus posuere velit aliquet. Duis aute irure dolor in reprehenderit in voluptate
-              velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-              proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+              With societal expansion, in terms of both physical growth and industrial applications, an
+              increase in climate instability and ecological disruption progressively threatens wildlife.
+              Given these circumstances, it is more important than ever to allocate resources towards
+              understanding the natural behaviors of wildlife, as well as human-wildlife interaction.
+              However, traditional monitoring methods come with a multitude of difficulties: time-consuming
+              data collection and analysis, costly manpower, and labor-intensive fieldwork. Computer vision
+              models combat these, offering scalable and cost-effective measures capable of processing large
+              volumes of data accurately, quickly, and with minimal human intervention. Within computer
+              vision, specifically object detection, vast amounts of work have been done regarding wildlife,
+              although plenty of areas are still underexplored. One such case is detecting flighted nesting
+              birds, where issues such as occlusion, mobility, size, and behavior are apparent.
             </p>
             <p>
-              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-              laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-              architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit
-              aspernatur aut odit aut fugit <a href="#references">[1]</a>.
+              This project asks whether a detector fine-tuned on starling footage can reliably find birds at
+              nest boxes it has never seen, and whether those detections can be turned into timestamped
+              arrivals and departures.
             </p>
             <p>
-              Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci
-              velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam
-              quaerat voluptatem <a href="#references">[2]</a>.
+              The hypothesis (H1) was that overall precision and recall would both be above 85%. A second
+              prediction was that performance in adverse conditions would stay within 5 percentage points of
+              clear conditions, measured by F1.
             </p>
           </section>
 
@@ -183,41 +178,72 @@
             <span class="section-num">02</span>
             <h2>Study system</h2>
             <p>
-              Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam,
-              nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea
-              voluptate velit esse quam nihil molestiae consequatur.
+              The study species is the European starling, a cavity-nesting bird
+              that readily uses nest boxes. The footage comes from cameras facing nest boxes, recorded across
+              two years, 2021 and 2022. Most cameras view the boxes from the front, with some viewing from
+              the side. Conditions vary throughout the videos, including rain, wind, poor lighting, and forms
+              of occlusion and camouflage.
             </p>
-            <p>
-              At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-              voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati
-              cupiditate non provident.
-            </p>
+
+            <figure class="figure">
+              <div class="figure-pair">
+                <div class="media-frame" style="--ratio: 16 / 9; --tone: linear-gradient(160deg, #3d4a45, #191d1b);">
+                  <div class="media-inner">
+                    <img src="images/projects/starling-behaviour/fig-02a.jpg"
+                         alt="A starling flying away from a nest box on a post, seen from the side on a clear day"
+                         loading="lazy" onerror="this.classList.add('is-missing')">
+                  </div>
+                  <span class="media-label">fig-02a.jpg</span>
+                </div>
+                <div class="media-frame" style="--ratio: 16 / 9; --tone: linear-gradient(160deg, #4a3f55, #1d1a22);">
+                  <div class="media-inner">
+                    <img src="images/projects/starling-behaviour/fig-02b.jpg"
+                         alt="A nest box in heavy rain, with water dripping from the roof"
+                         loading="lazy" onerror="this.classList.add('is-missing')">
+                  </div>
+                  <span class="media-label">fig-02b.jpg</span>
+                </div>
+              </div>
+              <figcaption><b>Figure 2.</b> (a) Clear conditions. (b) Rain.</figcaption>
+            </figure>
           </section>
 
           <section id="data" class="fade">
             <span class="section-num">03</span>
-            <h2>Data collection</h2>
+            <h2>Data set</h2>
             <p>
-              Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut
-              et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a
-              sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur.
+              The initial dataset contains over 200 hours of usable footage across three file types: .mts,
+              .mov, and .mp4. The footage was split by nest box rather than by frame, so that no camera in
+              the test set appeared in the training data, as this would skew results.
+            </p>
+            <p>
+              Frames were sampled through a strategy known as frame differencing. This is the process of
+              taking an entire video and comparing each frame with the next. If a large enough pixel
+              difference occurs between two frames, it is deemed motion and saved as a score. When extracting
+              frames, the script first looks at these scores and then pulls frames accordingly. This approach
+              favored moments with motion, where birds were most likely to appear, while still including a
+              smaller share of quiet frames so the model would learn what an empty scene looks like. Every
+              bird in each extracted frame was then labeled by hand in CVAT, an image annotation tool.
             </p>
 
             <figure class="media figure">
-              <div class="media-frame" style="--ratio: 4 / 3; --tone: linear-gradient(160deg, #3d4a45, #191d1b);">
+              <div class="media-frame" style="--ratio: 16 / 9; --tone: linear-gradient(160deg, #3d4a45, #191d1b);">
                 <div class="media-inner">
-                  <img src="images/projects/starling-behaviour/fig-02.jpg" alt="Figure 2"
+                  <img src="images/projects/starling-behaviour/fig-03.jpg"
+                       alt="The CVAT annotation tool, with a box drawn around a starling flying towards a nest box and labelled bird"
                        loading="lazy" onerror="this.classList.add('is-missing')">
                 </div>
-                <span class="media-label">fig-02.jpg · 4:3</span>
+                <span class="media-label">fig-03.jpg</span>
               </div>
-              <figcaption><b>Figure 2.</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation.</figcaption>
+              <figcaption><b>Figure 3.</b> Labelling a bird by hand in CVAT.</figcaption>
             </figure>
-
+            <p>The nest boxes were divided into three sets:</p>
             <ul>
-              <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-              <li>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</li>
-              <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</li>
+              <li><b>Training:</b> 67 nest boxes and about 3,000 frames, labeled over two rounds. The second
+                round was pre-labeled by the first model and then corrected by hand.</li>
+              <li><b>Validation:</b> 13 nest boxes and 651 frames, used to choose settings.</li>
+              <li><b>Test:</b> 14 nest boxes, 59 videos, and 1,449 frames, labeled from scratch without any
+                help from the model.</li>
             </ul>
           </section>
 
@@ -225,158 +251,134 @@
             <span class="section-num">04</span>
             <h2>Methods</h2>
             <p>
-              Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod
-              maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.
+              The system works in two steps: detecting birds in each frame of video, then classifying their
+              movement around the nest hole as an arrival, a departure, or neither.
             </p>
 
-            <h3>4.1 Lorem ipsum detection</h3>
+            <h3>4.1 Detection</h3>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-              labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse
-              cillum dolore eu fugiat nulla pariatur.
+              A YOLO11s object detection model, pretrained on the COCO dataset, was fine-tuned to detect a
+              single class, &ldquo;bird&rdquo;, on an NVIDIA L4 GPU. The final model was trained on 2,591
+              frames, after empty frames from quiet periods were removed. A confidence threshold of 0.358 was
+              chosen on the validation set and locked before the test set was scored, so the test results
+              could not influence it.
             </p>
 
-            <h3>4.2 Dolor sit tracking</h3>
+            <h3>4.2 Behavioral classification</h3>
             <p>
-              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim
-              id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.
+              The nest hole is marked by hand once per video, and each detected bird is classified by where
+              it starts and ends relative to the hole:
             </p>
+            <ul>
+              <li><b>Arrival:</b> the bird approaches from away, reaches the hole, and stays out of sight for
+                at least 2 seconds.</li>
+              <li><b>Departure:</b> the bird first appears at the hole and then moves away.</li>
+              <li><b>Ignored:</b> head-pokes, landings without entering, and brief head-dips.</li>
+            </ul>
 
             <figure class="figure">
-              <div class="figure-pair">
-                <div class="media-frame" style="--ratio: 1 / 1; --tone: linear-gradient(160deg, #4a3f55, #1d1a22);">
+              <div class="figure-trio">
+                <div class="media-frame" style="--ratio: 1 / 1; --tone: linear-gradient(160deg, #4a4538, #1e1c17);">
                   <div class="media-inner">
-                    <img src="images/projects/starling-behaviour/fig-03a.jpg" alt="Figure 3a"
+                    <img src="images/projects/starling-behaviour/fig-04a.jpg"
+                         alt="A starling clinging to the nest hole, outlined in blue, with the hole zone outlined in yellow"
                          loading="lazy" onerror="this.classList.add('is-missing')">
                   </div>
-                  <span class="media-label">fig-03a.jpg · 1:1</span>
+                  <span class="media-label">fig-04a.jpg</span>
                 </div>
                 <div class="media-frame" style="--ratio: 1 / 1; --tone: linear-gradient(160deg, #3d4a45, #191d1b);">
                   <div class="media-inner">
-                    <img src="images/projects/starling-behaviour/fig-03b.jpg" alt="Figure 3b"
+                    <img src="images/projects/starling-behaviour/fig-04b.jpg"
+                         alt="The same nest box with no bird in view and the label ARRIVAL in green"
                          loading="lazy" onerror="this.classList.add('is-missing')">
                   </div>
-                  <span class="media-label">fig-03b.jpg · 1:1</span>
+                  <span class="media-label">fig-04b.jpg</span>
+                </div>
+                <div class="media-frame" style="--ratio: 1 / 1; --tone: linear-gradient(160deg, #4a3f55, #1d1a22);">
+                  <div class="media-inner">
+                    <img src="images/projects/starling-behaviour/fig-04c.jpg"
+                         alt="The same nest box with the label DEPARTURE, inside 8.6 s, in orange"
+                         loading="lazy" onerror="this.classList.add('is-missing')">
+                  </div>
+                  <span class="media-label">fig-04c.jpg</span>
                 </div>
               </div>
-              <figcaption><b>Figure 3.</b> (a) Lorem ipsum dolor sit amet. (b) Consectetur adipiscing elit, sed do eiusmod tempor.</figcaption>
+              <figcaption><b>Figure 4.</b> (a) A bird at the nest hole. (b) An arrival is recorded. (c) A departure is recorded, with the time spent inside.</figcaption>
             </figure>
-
-            <h3>4.3 Amet behaviour classification</h3>
-            <p>
-              Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi
-              ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate.
-            </p>
-            <ol>
-              <li>Lorem ipsum dolor sit amet.</li>
-              <li>Consectetur adipiscing elit, sed do eiusmod.</li>
-              <li>Tempor incididunt ut labore et dolore.</li>
-            </ol>
           </section>
 
           <section id="results" class="fade">
             <span class="section-num">05</span>
             <h2>Results</h2>
             <p>
-              At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-              voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.
+              The final model was scored only once on the test set. On 59 videos from 14 nest boxes it had
+              never seen, it reached a precision of 0.881 and a recall of 0.911 (F1 0.896), finding 451 of
+              495 birds, which supports H1. For comparison, on the validation set, the untuned COCO model
+              reached a precision of only 0.718 and a recall of 0.495, compared with 0.951 and 0.897 for the
+              final model.
             </p>
-
-            <div class="callout">
-              <p class="callout-title">Key findings</p>
-              <ol>
-                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-                <li>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</li>
-                <li>Ut enim ad minim veniam, quis nostrud exercitation.</li>
-              </ol>
-            </div>
+            <p>
+              In adverse conditions, F1 was 0.859, compared with 0.910 in clear conditions. This 5.1-point gap
+              narrowly exceeds the predicted 5 points, so the second prediction was not supported. Yet this
+              narrow discrepancy still suggests a strong model in adverse conditions, albeit slightly below
+              what was predicted. For context, the untuned model's gap between clear and adverse conditions
+              was 29.6 points.
+            </p>
 
             <div class="table-wrap">
               <table>
-                <caption><b>Table 1.</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</caption>
+                <caption><b>Table 1.</b> Detection results by condition.</caption>
                 <thead>
                   <tr>
-                    <th>Category</th>
-                    <th class="num">Lorem</th>
-                    <th class="num">Ipsum</th>
-                    <th class="num">Dolor</th>
-                    <th class="num">Samples</th>
+                    <th><span class="sr-only">Set</span></th>
+                    <th class="num">Precision</th>
+                    <th class="num">Recall</th>
+                    <th class="num">F1</th>
+                    <th class="num">Birds</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Lorem ipsum</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0</td></tr>
-                  <tr><td>Dolor sit</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0</td></tr>
-                  <tr><td>Amet consectetur</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0</td></tr>
-                  <tr><td>Adipiscing elit</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0</td></tr>
+                  <tr><td>All test frames</td><td class="num">0.881</td><td class="num">0.911</td><td class="num">0.896</td><td class="num">495</td></tr>
+                  <tr><td>Clear conditions</td><td class="num">0.899</td><td class="num">0.922</td><td class="num">0.910</td><td class="num">357</td></tr>
+                  <tr><td>Adverse conditions</td><td class="num">0.836</td><td class="num">0.884</td><td class="num">0.859</td><td class="num">138</td></tr>
+                  <tr><td>Validation (reference)</td><td class="num">0.951</td><td class="num">0.897</td><td class="num">0.924</td><td class="num">283</td></tr>
                 </tbody>
               </table>
             </div>
 
             <p>
-              Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores
-              alias consequatur aut perferendis doloribus asperiores repellat.
-            </p>
-
-            <figure class="media figure">
-              <div class="media-frame" style="--ratio: 16 / 9; --tone: linear-gradient(160deg, #4a4538, #1e1c17);">
-                <div class="media-inner">
-                  <img src="images/projects/starling-behaviour/fig-04.jpg" alt="Figure 4"
-                       loading="lazy" onerror="this.classList.add('is-missing')">
-                </div>
-                <span class="media-label">fig-04.jpg · 16:9</span>
-              </div>
-              <figcaption><b>Figure 4.</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</figcaption>
-            </figure>
-          </section>
-
-          <section id="discussion" class="fade">
-            <span class="section-num">06</span>
-            <h2>Discussion</h2>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-              labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-              laboris nisi ut aliquip ex ea commodo consequat <a href="#references">[3]</a>.
-            </p>
-            <p>
-              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-              pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-              mollit anim id est laborum.
-            </p>
-            <p>
-              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-              laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-              architecto beatae vitae dicta sunt explicabo.
+              Arrival and departure detection was first tested on validation footage, where it reliably
+              identified arrivals and departures. Evaluation on test footage is in progress.
             </p>
           </section>
 
           <section id="future-work" class="fade">
-            <span class="section-num">07</span>
+            <span class="section-num">06</span>
             <h2>Limitations &amp; future work</h2>
             <p>
-              Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-              consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+              The system was only tested on a single species at one site, so its performance on other species
+              or locations is unknown. Future work includes adding more training footage from adverse
+              conditions and testing the system on footage from new seasons and sites.
             </p>
-            <ul>
-              <li>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</li>
-              <li>Consectetur, adipisci velit, sed quia non numquam eius modi tempora.</li>
-              <li>Incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</li>
-            </ul>
-          </section>
-
-          <section id="acknowledgements" class="fade">
-            <span class="section-num">Acknowledgements</span>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis
-              nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              The results of this project are promising, as they suggest that the same strategies could be
+              applied to a variety of species, even beyond birds.
             </p>
           </section>
 
           <section id="references" class="references fade">
             <span class="section-num">References</span>
             <ol>
-              <li>Lorem, I. &amp; Dolor, S. (20XX). Lorem ipsum dolor sit amet, consectetur adipiscing elit. <i>Journal of Lorem Ipsum</i>, 00, 000–000.</li>
-              <li>Amet, C. (20XX). Sed do eiusmod tempor incididunt ut labore. <i>Dolor Magna Aliqua</i>, 00, 000–000.</li>
-              <li>Veniam, Q., Nostrud, E. &amp; Ullamco, L. (20XX). Ut enim ad minim veniam. <i>Lorem Review</i>, 00, 000–000.</li>
+              <li>Chalmers, C., Fergus, P., Wich, S., Longmore, S. N., Walsh, N. D., Oliver, L., Warrington, J., Quinlan, J., &amp; Appleby, K. (2025). AI-Driven Real-Time Monitoring of Ground-Nesting Birds: A Case Study on Curlew Detection Using YOLOv10. <i>Remote Sensing</i>, <i>17</i>(5), 769. <a href="https://doi.org/10.3390/rs17050769" target="_blank" rel="noopener">https://doi.org/10.3390/rs17050769</a></li>
+              <li>Jin, S., RoyChowdhury, A., Jiang, H., Singh, A., Prasad, A., Chakraborty, D., &amp; Learned-Miller, E. (2018). Unsupervised Hard Example Mining from Videos for Improved Object Detection. In V. Ferrari, M. Hebert, C. Sminchisescu, &amp; Y. Weiss (Eds.), <i>Computer Vision – ECCV 2018</i> (pp. 316–333). Springer International Publishing. <a href="https://doi.org/10.1007/978-3-030-01261-8_19" target="_blank" rel="noopener">https://doi.org/10.1007/978-3-030-01261-8_19</a></li>
+              <li>Liu, D., Oczak, M., Maschat, K., Baumgartner, J., Pletzer, B., He, D., &amp; Norton, T. (2020). A computer vision-based method for spatial-temporal action recognition of tail-biting behaviour in group-housed pigs. <i>Biosystems Engineering</i>, <i>195</i>, 27–41. <a href="https://doi.org/10.1016/j.biosystemseng.2020.04.007" target="_blank" rel="noopener">https://doi.org/10.1016/j.biosystemseng.2020.04.007</a></li>
+              <li>Liu, W., Ren, G., Yu, R., Guo, S., Zhu, J., &amp; Zhang, L. (2022). Image-Adaptive YOLO for Object Detection in Adverse Weather Conditions. <i>Proceedings of the AAAI Conference on Artificial Intelligence</i>, <i>36</i>(2), 1792–1800. <a href="https://doi.org/10.1609/aaai.v36i2.20072" target="_blank" rel="noopener">https://doi.org/10.1609/aaai.v36i2.20072</a></li>
+              <li>Mitterwallner, V., Peters, A., Edelhoff, H., Mathes, G., Nguyen, H., Peters, W., Heurich, M., &amp; Steinbauer, M. J. (2024). Automated visitor and wildlife monitoring with camera traps and machine learning. <i>Remote Sensing in Ecology and Conservation</i>, <i>10</i>(2), 236–247. <a href="https://doi.org/10.1002/rse2.367" target="_blank" rel="noopener">https://doi.org/10.1002/rse2.367</a></li>
+              <li>Mpouziotas, D., Karvelis, P., Tsoulos, I., &amp; Stylios, C. (2023). Automated Wildlife Bird Detection from Drone Footage Using Computer Vision Techniques. <i>Applied Sciences</i>, <i>13</i>(13). <a href="https://doi.org/10.3390/app13137787" target="_blank" rel="noopener">https://doi.org/10.3390/app13137787</a></li>
+              <li>Núñez-Vieyra, A., Olivares-Rojas, J. C., Ferreira-Escutia, R., Méndez-Patiño, A., Gutiérrez-Gnecchi, J. A., &amp; Reyes-Archundia, E. (2025). Detection of Abnormal Pedestrian Flows with Automatic Contextualization Using Pre-Trained YOLO11n. <i>Mathematical and Computational Applications</i>, <i>30</i>(2), 13. <a href="https://doi.org/10.3390/mca30020044" target="_blank" rel="noopener">https://doi.org/10.3390/mca30020044</a></li>
+              <li>Ralph, C. J., Droege, S., &amp; Sauer, J. R. (1995). Managing and Monitoring Birds Using Point Counts: Standards and Applications. In <i>Monitoring Bird Populations by Point Counts</i> (pp. 161–181). Pacific Southwest Research Station.</li>
+              <li>Roy, A. M., Bhaduri, J., Kumar, T., &amp; Raj, K. (2022). <i>A Computer Vision-Based Object Localization Model for Endangered Wildlife Detection</i> (SSRN Scholarly Paper No. 4315295). Social Science Research Network. <a href="https://doi.org/10.2139/ssrn.4315295" target="_blank" rel="noopener">https://doi.org/10.2139/ssrn.4315295</a></li>
+              <li>Singla, N. (2014). Motion Detection Based on Frame Difference Method. <i>International Journal of Information &amp; Computation Technology</i>, <i>4</i>(15).</li>
             </ol>
           </section>
 
@@ -402,9 +404,6 @@
   <footer class="footer">
     <p>&copy; <span id="year">2026</span> Ryan Donald</p>
     <ul class="footer-links">
-      <!-- GitHub link (not shown yet)
-      <li><a href="https://github.com/rdonald03" target="_blank" rel="noopener">GitHub</a></li>
-      -->
       <li><a href="mailto:ryandonaldrjd@gmail.com">Email</a></li>
     </ul>
   </footer>

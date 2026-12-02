@@ -18,7 +18,6 @@ main { flex: 1; }
 .wrap {
   width: 100%;
   padding-inline: var(--page-x);
-  container-type: inline-size;   /* lets figures inside measure the full content width (cqw units) */
 }
 
 /* Project pages use a slightly smaller page title than Home / About */
@@ -347,32 +346,18 @@ main { flex: 1; }
 /* A low-resolution figure: kept small so it stays sharp */
 .figure-small { max-width: 30rem; }
 
-/* A figure in the text column shown at the same size and position as a poster cover
-   (.lead-poster): same width and centred on the page */
-.figure.figure-match-cover {
-  max-width: var(--poster-width);
-  margin-inline: auto;
-}
-
-@media (min-width: 1000px) {
-  /* The text column starts after 3 of the 12 grid columns; move the figure back by that much
-     so it is centred on the whole page rather than on the text column */
-  .figure.figure-match-cover {
-    width: min(var(--poster-width), 100cqw);
-    max-width: none;
-    margin-left: calc(
-      (100cqw - min(var(--poster-width), 100cqw)) / 2
-      - 3 * (100cqw - 11 * var(--col-gap)) / 12
-      - 3 * var(--col-gap)
-    );
-  }
-}
-
 /* Two images side by side, sharing one caption */
 .figure-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* Three images in a row, sharing one caption */
+.figure-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.5rem, 1.5vw, 1rem);
 }
 
 /* ---------- Tables ---------- */
@@ -508,7 +493,8 @@ main { flex: 1; }
 }
 
 @media (max-width: 520px) {
-  .figure-pair { grid-template-columns: 1fr; }
+  .figure-pair,
+  .figure-trio { grid-template-columns: 1fr; }
 }
 
 /* ---------- People who prefer no animation: everything visible, no gliding or zooming ---------- */
