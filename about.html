@@ -120,8 +120,8 @@
     .body {
       max-width: 60ch;
       color: var(--text-body);
-      font-size: clamp(1rem, 1.15vw, 1.0625rem);
-      line-height: 1.75;
+      font-size: clamp(1rem, 0.6rem + 0.75vw, 1.3rem);
+      line-height: 1.7;
     }
     .body p + p { margin-top: 1.25em; }
 
@@ -245,7 +245,7 @@
     .body h3 {
       margin: 2em 0 0.5em;
       color: var(--text);
-      font-size: 1rem;
+      font-size: 1.05em;
       font-weight: 500;
     }
     .body h3:first-child { margin-top: 0; }
@@ -319,11 +319,13 @@
       /* Intro */
       .intro .label    { grid-column: 1 / 4; padding-top: 0.9rem; }
       .intro .lead     { grid-column: 4 / 13; }
-      .intro-media     { grid-column: 1 / 6; margin-top: clamp(2rem, 8vh, 6rem); }
-      .intro-text      { grid-column: 7 / 12; align-self: end; }
+      .intro-media     { grid-column: 1 / 7; margin-top: clamp(2rem, 8vh, 6rem); }
+      .intro-text      { grid-column: 8 / 13; align-self: center; }
 
       /* Full-width image: wider shape on big screens */
-      .wide .media     { --ratio: 21 / 9; }
+      /* Kept no wider than the photo itself so it stays sharp */
+      .wide .media       { --ratio: 21 / 9; width: min(1160px, 100% - 2 * var(--page-x)); margin-inline: auto; }
+      .wide .media-frame { border-radius: var(--radius); }
 
       /* Studies: tall image on the right spans the heading and the text */
       .studies .label   { grid-column: 1 / 4; grid-row: 1; padding-top: 0.75rem; }
@@ -338,7 +340,7 @@
       .work .label     { grid-column: 1 / 4; padding-top: 0.75rem; }
       .work .heading   { grid-column: 4 / 11; }
       .work .pair      { grid-column: 1 / 7; }
-      .work-text       { grid-column: 8 / 12; align-self: center; }
+      .work-text       { grid-column: 8 / 13; align-self: center; }
 
       /* Personal: text on the left, images on the right */
       .personal .label   { grid-column: 1 / 4; padding-top: 0.75rem; }
@@ -443,13 +445,13 @@
         </p>
 
         <figure class="media intro-media reveal-media" data-parallax
-                style="--ratio: 4 / 5; --tone: linear-gradient(160deg, #4b5560, #1f242a);">
+                style="--ratio: 1 / 1; --tone: linear-gradient(160deg, #4b5560, #1f242a);">
           <div class="media-frame">
             <div class="media-inner">
               <img src="images/about/about-01.jpg" alt="Ryan in sunglasses, sitting on a stool"
                    loading="lazy" onerror="this.classList.add('is-missing')">
             </div>
-            <span class="media-label">about-01.jpg · 4:5</span>
+            <span class="media-label">about-01.jpg · 1:1</span>
           </div>
         </figure>
 
