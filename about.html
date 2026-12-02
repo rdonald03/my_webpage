@@ -120,8 +120,8 @@
     .body {
       max-width: 60ch;
       color: var(--text-body);
-      font-size: clamp(1rem, 0.6rem + 0.75vw, 1.3rem);
-      line-height: 1.7;
+      font-size: clamp(1rem, 1.15vw, 1.0625rem);
+      line-height: 1.75;
     }
     .body p + p { margin-top: 1.25em; }
 
@@ -222,30 +222,17 @@
     /* ---------- Full-width image ---------- */
     .wide .media { --ratio: 4 / 3; }
     .wide .media-frame { border-radius: 0; max-height: 85vh; }
+
+    /* The portrait and the wide photo are shown without the parallax zoom, so they stay sharp */
+    .intro-media .media-inner,
+    .wide .media-inner { transform: none; }
     .wide .caption { padding-inline: var(--page-x); }
-
-    /* ---------- Pull quote ---------- */
-    .quote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(2rem, 4.6vw, 4.25rem);
-      line-height: 1.12;
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
-
-    /* Each word starts dim and lights up as you scroll through the quote */
-    .js .quote .word {
-      color: rgba(241, 239, 234, 0.18);
-      transition: color 0.35s ease;
-    }
-    .js .quote .word.is-lit { color: var(--text); }
 
     /* ---------- Small headings inside a block of text (e.g. each job) ---------- */
     .body h3 {
       margin: 2em 0 0.5em;
       color: var(--text);
-      font-size: 1.05em;
+      font-size: 1rem;
       font-weight: 500;
     }
     .body h3:first-child { margin-top: 0; }
@@ -319,12 +306,13 @@
       /* Intro */
       .intro .label    { grid-column: 1 / 4; padding-top: 0.9rem; }
       .intro .lead     { grid-column: 4 / 13; }
-      .intro-media     { grid-column: 1 / 7; margin-top: clamp(2rem, 8vh, 6rem); }
-      .intro-text      { grid-column: 8 / 13; align-self: center; }
+      .intro-media     { grid-column: 1 / 6; margin-top: clamp(2rem, 8vh, 6rem); }
+      /* Text beside the portrait is sized to be about as tall as the photo */
+      .intro-text      { grid-column: 7 / 12; align-self: end; }
+      .body.intro-text { font-size: clamp(1rem, 2.4vw, 2.1rem); }
 
       /* Full-width image: wider shape on big screens */
-      /* Kept no wider than the photo itself so it stays sharp */
-      .wide .media       { --ratio: 21 / 9; width: min(1160px, 100% - 2 * var(--page-x)); margin-inline: auto; }
+      .wide .media       { --ratio: 21 / 9; width: min(1360px, 100% - 2 * var(--page-x)); margin-inline: auto; }
       .wide .media-frame { border-radius: var(--radius); }
 
       /* Studies: tall image on the right spans the heading and the text */
@@ -333,14 +321,11 @@
       .studies-text     { grid-column: 4 / 9; grid-row: 2; }
       .studies-media    { grid-column: 9 / 13; grid-row: 1 / 3; margin-top: clamp(3rem, 10vh, 7rem); }
 
-      /* Quote */
-      .quote-block     { grid-column: 2 / 12; }
-
       /* Work: images on the left, text on the right */
       .work .label     { grid-column: 1 / 4; padding-top: 0.75rem; }
       .work .heading   { grid-column: 4 / 11; }
       .work .pair      { grid-column: 1 / 7; }
-      .work-text       { grid-column: 8 / 13; align-self: center; }
+      .work-text       { grid-column: 8 / 12; align-self: center; }
 
       /* Personal: text on the left, images on the right */
       .personal .label   { grid-column: 1 / 4; padding-top: 0.75rem; }
@@ -368,7 +353,6 @@
       .feature-link span { transition: none; }
       .feature-link:hover span,
       .feature-link:focus-visible span { transform: none; }
-      .js .quote .word { color: var(--text); }   /* quote fully lit */
       .progress { display: none; }
     }
   </style>
@@ -444,14 +428,14 @@
           I'm Ryan, a Computational Sciences student at Capilano University.
         </p>
 
-        <figure class="media intro-media reveal-media" data-parallax
-                style="--ratio: 1 / 1; --tone: linear-gradient(160deg, #4b5560, #1f242a);">
+        <figure class="media intro-media reveal-media"
+                style="--ratio: 4 / 5; --tone: linear-gradient(160deg, #4b5560, #1f242a);">
           <div class="media-frame">
             <div class="media-inner">
               <img src="images/about/about-01.jpg" alt="Ryan in sunglasses, sitting on a stool"
                    loading="lazy" onerror="this.classList.add('is-missing')">
             </div>
-            <span class="media-label">about-01.jpg · 1:1</span>
+            <span class="media-label">about-01.jpg · 4:5</span>
           </div>
         </figure>
 
@@ -468,7 +452,7 @@
 
     <!-- ---------- Full-width image ---------- -->
     <section class="section wide">
-      <figure class="media reveal-media" data-parallax
+      <figure class="media reveal-media"
               style="--tone: linear-gradient(170deg, #5a4a3c, #241d18);">
         <div class="media-frame">
           <div class="media-inner">
@@ -529,24 +513,12 @@
       </div>
     </section>
 
-    <!-- ---------- Pull quote: words light up as you scroll ---------- -->
-    <section class="section">
-      <div class="wrap grid">
-        <figure class="quote-block reveal">
-          <blockquote class="quote" data-highlight>
-            Rather than focusing purely on computer science, this program applies its techniques to
-            the real world.
-          </blockquote>
-        </figure>
-      </div>
-    </section>
-
     <!-- ---------- 03 Work: two photos on the left, text on the right ---------- -->
     <section class="section work">
       <div class="wrap grid">
         <p class="label reveal">03 — Work</p>
 
-        <h2 class="heading reveal" style="--delay: 0.1s;">Outside the classroom</h2>
+        <h2 class="heading reveal" style="--delay: 0.1s;">Outside of study</h2>
 
         <div class="pair">
           <figure class="media reveal-media" data-parallax
@@ -694,23 +666,6 @@
       revealItems.forEach(item => item.classList.add("is-visible"));
     }
 
-    // ================= Pull quote: wrap each word so it can light up =================
-    const quote = document.querySelector("[data-highlight]");
-    let words = [];
-
-    if (quote) {
-      const quoteWords = quote.textContent.trim().split(/\s+/);
-      quote.textContent = "";
-      quoteWords.forEach((word, i) => {
-        const span = document.createElement("span");
-        span.className = "word";
-        span.textContent = word;
-        quote.appendChild(span);
-        if (i < quoteWords.length - 1) quote.appendChild(document.createTextNode(" "));
-      });
-      words = [...quote.querySelectorAll(".word")];
-    }
-
     // ================= Effects that follow the scroll position =================
     const progressBar = document.querySelector(".progress");
     const parallaxItems = reduceMotion ? [] : [...document.querySelectorAll("[data-parallax]")];
@@ -733,15 +688,6 @@
         const position = (box.top + box.height / 2 - viewHeight / 2) / (viewHeight / 2 + box.height / 2);
         item.style.setProperty("--parallax", clamp(position, -1, 1).toFixed(3));
       });
-
-      // 3. Quote: words light up from the moment its top reaches 85% down the screen
-      //    until its bottom reaches 40% down the screen.
-      if (words.length && !reduceMotion) {
-        const box = quote.getBoundingClientRect();
-        const progress = clamp((viewHeight * 0.85 - box.top) / (viewHeight * 0.45 + box.height), 0, 1);
-        const litCount = Math.round(progress * words.length);
-        words.forEach((word, i) => word.classList.toggle("is-lit", i < litCount));
-      }
     }
 
     // Run at most once per frame while scrolling, for smoothness.
