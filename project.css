@@ -320,12 +320,33 @@ main { flex: 1; }
 }
 .article a:hover { color: var(--accent); }
 
-/* Abstract: larger serif text, like an opening paragraph */
+/* Abstract: slightly larger serif text, like an opening paragraph */
 .abstract p {
   color: var(--text);
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2vw, 1.65rem);
-  line-height: 1.4;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+/* Button that opens the full paper */
+.article a.paper-link {
+  display: inline-flex;
+  gap: 0.5em;
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.article a.paper-link:hover,
+.article a.paper-link:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  outline: none;
 }
 
 /* ---------- Figures ---------- */
@@ -502,7 +523,8 @@ main { flex: 1; }
   html { scroll-behavior: auto; }
   .js .fade { opacity: 1; transform: none; transition: none; }
   .media-inner,
-  .card-link span { transition: none; }
+  .card-link span,
+  .article a.paper-link { transition: none; }
   .project-card:hover .media-inner,
   .project-card:focus-visible .media-inner,
   .project-card:hover .card-link span,

@@ -68,7 +68,7 @@
                     <span class="dropdown-num">01</span>
                     <span>
                       <span class="dropdown-title">Starling Behaviour</span>
-                      <span class="dropdown-desc">Computer Vision for Detecting and Monitoring European Starling Behaviour</span>
+                      <span class="dropdown-desc">Computer Vision for Detecting and Monitoring European Starling Nesting Behavior</span>
                     </span>
                   </a>
                 </li>
@@ -95,7 +95,7 @@
         <a class="crumb" href="/projects">&larr; All projects</a>
         <h1 class="title" id="title">Starling Behaviour</h1>
       </div>
-      <p class="tagline fade-in">Computer Vision for Detecting and Monitoring European Starling Behaviour</p>
+      <p class="tagline fade-in">Computer Vision for Detecting and Monitoring European Starling Nesting Behavior</p>
     </div>
   </header>
 
@@ -110,6 +110,7 @@
         <div><dt>Institution</dt><dd>Capilano University</dd></div>
         <div><dt>Methods</dt><dd>Object detection (YOLO11), linking birds frame to frame, rule-based detection of arrivals and departures</dd></div>
         <div><dt>Tools</dt><dd>Python, Ultralytics YOLO11, OpenCV, CVAT, Google Colab, PySide6</dd></div>
+        <div><dt>Paper</dt><dd><a href="/papers/starling-behaviour.pdf" target="_blank" rel="noopener">Full paper (PDF)</a></dd></div>
       </dl>
 
       <!-- Large opening image -->
@@ -132,12 +133,16 @@
           <div class="toc-inner">
             <p class="toc-title">Contents</p>
             <ol>
+              <li><a href="#abstract"><span class="toc-num">&ndash;</span>Abstract</a></li>
               <li><a href="#introduction"><span class="toc-num">01</span>Introduction</a></li>
-              <li><a href="#study-system"><span class="toc-num">02</span>Study system</a></li>
-              <li><a href="#data"><span class="toc-num">03</span>Data set</a></li>
-              <li><a href="#methods"><span class="toc-num">04</span>Methods</a></li>
-              <li><a href="#results"><span class="toc-num">05</span>Results</a></li>
-              <li><a href="#future-work"><span class="toc-num">06</span>Limitations &amp; future work</a></li>
+              <li><a href="#research-question"><span class="toc-num">02</span>Research question</a></li>
+              <li><a href="#study-system"><span class="toc-num">03</span>Study system</a></li>
+              <li><a href="#data"><span class="toc-num">04</span>Data set</a></li>
+              <li><a href="#methods"><span class="toc-num">05</span>Methods</a></li>
+              <li><a href="#results"><span class="toc-num">06</span>Results</a></li>
+              <li><a href="#discussion"><span class="toc-num">07</span>Discussion</a></li>
+              <li><a href="#future-work"><span class="toc-num">08</span>Limitations &amp; future work</a></li>
+              <li><a href="#acknowledgements"><span class="toc-num">&ndash;</span>Acknowledgements</a></li>
               <li><a href="#references"><span class="toc-num">&ndash;</span>References</a></li>
             </ol>
           </div>
@@ -145,6 +150,34 @@
 
         <!-- The write-up -->
         <article class="article">
+
+          <section id="abstract" class="abstract fade">
+            <span class="section-num">Abstract</span>
+            <p>
+              As ecological disruption and human expansion continue to increase, monitoring wildlife
+              behavior becomes ever more important. Unfortunately, many current techniques are slow and
+              tedious, requiring hours of manual footage review. Computer vision offers a faster
+              alternative, proving accurate on many different objects, including wildlife. This study asked
+              how accurately a computer vision system can detect and monitor European starlings
+              (<i>Sturnus vulgaris</i>). 200 hours of nest box footage was split into training, validation,
+              and testing sets. Motion-based frame extraction was then used to pull frames from differing
+              scenarios, which were then labelled accordingly. A YOLO11s model was trained over two rounds,
+              alongside the creation of an event detection system. The model and system itself were then
+              tested on unseen nest box footage. The detection model&rsquo;s precision was found to be 0.88,
+              and recall was 0.91, supporting the study&rsquo;s hypothesis that both would exceed 85%.
+              Adverse conditions had an F1 score 5.1 percentage points from that of clear conditions,
+              narrowly outside the predicted 5-point range. Arrivals and departures were determined with F1
+              scores of 0.86 and 0.87, with all detected events being within two seconds. F1 scores for
+              adverse and clear event detection had a 10.5 percentage point gap, as well as only 70.7% of
+              total nest visits measured within four seconds, with both shortcomings being caused by missed
+              events, rather than timing errors. These results show that the system could already be used to
+              reduce the manual review of footage required in nesting bird studies, while further training on
+              adverse conditions, alongside testing on different species and locations, could extend its use.
+            </p>
+            <a class="paper-link" href="/papers/starling-behaviour.pdf" target="_blank" rel="noopener">
+              Read the full paper (PDF) <span aria-hidden="true">&nearr;</span>
+            </a>
+          </section>
 
           <section id="introduction" class="fade">
             <span class="section-num">01</span>
@@ -155,34 +188,75 @@
               Given these circumstances, it is more important than ever to allocate resources towards
               understanding the natural behaviors of wildlife, as well as human-wildlife interaction.
               However, traditional monitoring methods come with a multitude of difficulties: time-consuming
-              data collection and analysis, costly manpower, and labor-intensive fieldwork. Computer vision
-              models combat these, offering scalable and cost-effective measures capable of processing large
-              volumes of data accurately, quickly, and with minimal human intervention. Within computer
-              vision, specifically object detection, vast amounts of work have been done regarding wildlife,
-              although plenty of areas are still underexplored. One such case is detecting flighted nesting
-              birds, where issues such as occlusion, mobility, size, and behavior are apparent.
+              data collection and analysis, costly manpower, and labor-intensive fieldwork (Mpouziotas et al.,
+              2023). Computer vision models combat these, offering scalable and cost-effective measures
+              capable of processing large volumes of data accurately, quickly, and with minimal human
+              intervention (Mitterwallner et al., 2024). Within computer vision, specifically object
+              detection, vast amounts of work have been done regarding wildlife, although plenty of areas are
+              still underexplored (Roy et al., 2022). One such case is detecting flighted nesting birds, where
+              issues such as occlusion, mobility, size, and behavior are apparent.
             </p>
+            <p>
+              However, performance across these models is not without limitations, as factors such as poor
+              lighting, adverse weather conditions, and occlusion from congestion or camouflage can
+              meaningfully reduce accuracy (Núñez-Vieyra et al., 2025). This effect is even more pronounced
+              when target objects are additionally small, fast-moving, and unpredictable in behavior, as is
+              the case with flighted nesting birds.
+            </p>
+            <p>
+              In the case of attempting to classify events, for example, entering a nest, exiting, or
+              remaining over a sustained period, these models require aid through layering supplementary
+              models or additional mechanisms (D. Liu et al., 2020).
+            </p>
+          </section>
+
+          <section id="research-question" class="fade">
+            <span class="section-num">02</span>
+            <h2>Research question &amp; hypotheses</h2>
             <p>
               This project asks whether a detector fine-tuned on starling footage can reliably find birds at
               nest boxes it has never seen, and whether those detections can be turned into timestamped
               arrivals and departures.
             </p>
             <p>
+              Studies of comparable wildlife detection systems have shown performance rates of general
+              detection and classification of a given subject at approximately 90%–95% (Chalmers et al.,
+              2025; Mitterwallner et al., 2024). As the sources above report performance for subjects that are
+              generally easier to detect than small, fast, easily occluded flighted nesting birds, a benchmark
+              of 85% was set for both precision and recall. Precision is the share of a model&rsquo;s positive
+              predictions that were correct, while recall is the share of all actual positives that the model
+              found (Mitterwallner et al., 2024). F1 score is a balance of these metrics treating them as
+              equally important (Chalmers et al., 2025).
+            </p>
+            <p>
               The hypothesis (H1) was that overall precision and recall would both be above 85%. A second
               prediction was that performance in adverse conditions would stay within 5 percentage points of
               clear conditions, measured by F1.
             </p>
+            <p>For event monitoring and timestamping, four predictions were made:</p>
+            <ul>
+              <li><b>P1:</b> the system will be able to determine arrivals and departures with an F1 score
+                above 85% for each event type, measured against manual annotation.</li>
+              <li><b>P2:</b> event timestamps were predicted to fall within two seconds of manually annotated
+                times for at least 85% of detected events.</li>
+              <li><b>P3:</b> event detection F1 in adverse conditions will fall within 5 percentage points of
+                F1 in clear conditions.</li>
+              <li><b>P4:</b> the system will be capable of calculating nesting time through means of
+                departure-arrival to the standard of four seconds, compared to that of manually measured
+                periods for at least 85% of visits.</li>
+            </ul>
           </section>
 
           <section id="study-system" class="fade">
-            <span class="section-num">02</span>
+            <span class="section-num">03</span>
             <h2>Study system</h2>
             <p>
-              The study species is the European starling, a cavity-nesting bird
+              The study species is the European starling (<i>Sturnus vulgaris</i>), a cavity-nesting bird
               that readily uses nest boxes. The footage comes from cameras facing nest boxes, recorded across
-              two years, 2021 and 2022. Most cameras view the boxes from the front, with some viewing from
-              the side. Conditions vary throughout the videos, including rain, wind, poor lighting, and forms
-              of occlusion and camouflage.
+              two years, 2021 and 2022. The original dataset was provided by Tony Williams and the members of
+              the Williams Lab at Simon Fraser University. Most cameras view the boxes from the front, with
+              some viewing from the side. Conditions vary throughout the videos, including rain, wind, poor
+              lighting, and forms of occlusion and camouflage.
             </p>
 
             <figure class="figure">
@@ -209,21 +283,81 @@
           </section>
 
           <section id="data" class="fade">
-            <span class="section-num">03</span>
+            <span class="section-num">04</span>
             <h2>Data set</h2>
             <p>
               The initial dataset contains over 200 hours of usable footage across three file types: .mts,
               .mov, and .mp4. The footage was split by nest box rather than by frame, so that no camera in
-              the test set appeared in the training data, as this would skew results.
+              the test set appeared in the training data, as this would skew results. The footage was divided
+              at approximately a 70/15/15 split. Boxes were assigned at random, balanced across years and file
+              types, and not chosen by weather or conditions.
             </p>
+
+            <div class="table-wrap">
+              <table>
+                <caption><b>Table 1.</b> Nest boxes, footage, and labelled frames in each dataset split.</caption>
+                <thead>
+                  <tr>
+                    <th>Split</th>
+                    <th class="num">Nest boxes</th>
+                    <th class="num">Videos</th>
+                    <th class="num">Hours</th>
+                    <th class="num">Labelled frames</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Training</td><td class="num">67</td><td class="num">276</td><td class="num">140.7</td><td class="num">3,003</td></tr>
+                  <tr><td>Validation</td><td class="num">13</td><td class="num">59</td><td class="num">28.8</td><td class="num">651</td></tr>
+                  <tr><td>Test</td><td class="num">14</td><td class="num">59</td><td class="num">30.5</td><td class="num">1,449</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              The training set was used to teach the model how to detect starlings. The validation set was
+              used to guide decisions, such as specific settings or when to stop training. The testing set was
+              kept untouched until the end and only used once.
+            </p>
+
+            <h3>4.1 Frame extraction</h3>
             <p>
               Frames were sampled through a strategy known as frame differencing. This is the process of
               taking an entire video and comparing each frame with the next. If a large enough pixel
               difference occurs between two frames, it is deemed motion and saved as a score. When extracting
               frames, the script first looks at these scores and then pulls frames accordingly. This approach
               favored moments with motion, where birds were most likely to appear, while still including a
-              smaller share of quiet frames so the model would learn what an empty scene looks like. Every
-              bird in each extracted frame was then labeled by hand in CVAT, an image annotation tool.
+              smaller share of quiet frames so the model would learn what an empty scene looks like.
+            </p>
+            <p>
+              Busy sections were therefore more likely to contain a starling, but many contained none, while
+              quiet sections almost never did.
+            </p>
+
+            <figure class="media figure">
+              <div class="media-frame" style="--ratio: 1509 / 538;">
+                <div class="media-inner">
+                  <img src="images/projects/starling-behaviour/chart-motion.png"
+                       alt="Chart of the share of pixels changed over a 30-minute training video, with busy periods shaded where motion rose above the upper threshold of 0.2%"
+                       loading="lazy" onerror="this.classList.add('is-missing')">
+                </div>
+                <span class="media-label">chart-motion.png</span>
+              </div>
+              <figcaption><b>Figure 3.</b> Motion scores across one training video, with busy periods marked.</figcaption>
+            </figure>
+
+            <h3>4.2 Labelling</h3>
+            <p>
+              Every bird in each extracted frame was then labeled by hand in CVAT, an image annotation tool.
+              A set of rules was followed to maintain consistency across all batches, as well as the test set:
+              every recognizable bird was boxed tightly, including blurred, partly visible, and background
+              birds, while frames where it could not be determined whether a bird was present were removed
+              rather than being left unlabelled.
+            </p>
+            <p>
+              Batch one was entirely manually labelled. Batch two was pre-labelled through means of an initial
+              model trained on batch one, and then manually corrected frame by frame. The final testing set was
+              labelled from scratch with no help from a model, so that test scores are not in any way
+              influenced by the model&rsquo;s own suggestions.
             </p>
 
             <figure class="media figure">
@@ -235,27 +369,19 @@
                 </div>
                 <span class="media-label">fig-03.jpg</span>
               </div>
-              <figcaption><b>Figure 3.</b> Labelling a bird by hand in CVAT.</figcaption>
+              <figcaption><b>Figure 4.</b> Labelling a bird by hand in CVAT.</figcaption>
             </figure>
-            <p>The nest boxes were divided into three sets:</p>
-            <ul>
-              <li><b>Training:</b> 67 nest boxes and about 3,000 frames, labeled over two rounds. The second
-                round was pre-labeled by the first model and then corrected by hand.</li>
-              <li><b>Validation:</b> 13 nest boxes and 651 frames, used to choose settings.</li>
-              <li><b>Test:</b> 14 nest boxes, 59 videos, and 1,449 frames, labeled from scratch without any
-                help from the model.</li>
-            </ul>
           </section>
 
           <section id="methods" class="fade">
-            <span class="section-num">04</span>
+            <span class="section-num">05</span>
             <h2>Methods</h2>
             <p>
               The system works in two steps: detecting birds in each frame of video, then classifying their
               movement around the nest hole as an arrival, a departure, or neither.
             </p>
 
-            <h3>4.1 Detection</h3>
+            <h3>5.1 Detection</h3>
             <p>
               A YOLO11s object detection model, pretrained on the COCO dataset, was fine-tuned to detect a
               single class, &ldquo;bird&rdquo;, on an NVIDIA L4 GPU. The final model was trained on 2,591
@@ -263,8 +389,13 @@
               chosen on the validation set and locked before the test set was scored, so the test results
               could not influence it.
             </p>
+            <p>
+              Training was carried out in two rounds, with each starting fresh from the COCO weights, rather
+              than continuing from a previous model. An image size of 1280 px was used instead of the default
+              of 640 px, to retain detail on small and blurred birds, at the cost of slower training.
+            </p>
 
-            <h3>4.2 Behavioral classification</h3>
+            <h3>5.2 Behavioral classification</h3>
             <p>
               The nest hole is marked by hand once per video, and each detected bird is classified by where
               it starts and ends relative to the hole:
@@ -303,13 +434,35 @@
                   <span class="media-label">fig-04c.jpg</span>
                 </div>
               </div>
-              <figcaption><b>Figure 4.</b> (a) A bird at the nest hole. (b) An arrival is recorded. (c) A departure is recorded, with the time spent inside.</figcaption>
+              <figcaption><b>Figure 5.</b> (a) A bird at the nest hole. (b) An arrival is recorded. (c) A departure is recorded, with the time spent inside.</figcaption>
             </figure>
+
+            <h3>5.3 Evaluation</h3>
+            <p>
+              A predicted box was counted as a true positive (TP) if it overlapped a hand-drawn test box by an
+              intersection over union (IoU) of at least 0.5, where IoU is the amount of area overlap divided by
+              the combined area of the two boxes. The testing set was then divided into adverse or clear
+              conditions by means of manual review of the footage alone, before any results were seen. Videos
+              were marked as adverse if they contained rain, wind, poor lighting, particles such as dust or
+              insects, or cows.
+            </p>
+            <p>
+              To evaluate how accurately the system detected and timestamped arrivals and departures, its
+              events were compared with manual annotations from 24 test clips. An event was counted as found
+              if a manually noted event of the same type occurred within three seconds.
+            </p>
+            <p>
+              To estimate how much each result may vary with a different sample of footage, for both the event
+              detection and model testing, 95% confidence intervals were determined through means of bootstrap
+              resampling.
+            </p>
           </section>
 
           <section id="results" class="fade">
-            <span class="section-num">05</span>
+            <span class="section-num">06</span>
             <h2>Results</h2>
+
+            <h3>6.1 Detection model</h3>
             <p>
               The final model was scored only once on the test set. On 59 videos from 14 nest boxes it had
               never seen, it reached a precision of 0.881 and a recall of 0.911 (F1 0.896), finding 451 of
@@ -317,6 +470,24 @@
               reached a precision of only 0.718 and a recall of 0.495, compared with 0.951 and 0.897 for the
               final model.
             </p>
+            <p>
+              The 95% confidence intervals were 0.82–0.93 for precision, and 0.88–0.94 for recall. Only the
+              final model exceeded 85% for both precision and recall on the test set, with Model B achieving a
+              similar precision, however a recall beneath 85%.
+            </p>
+
+            <figure class="media figure">
+              <div class="media-frame" style="--ratio: 1499 / 843;">
+                <div class="media-inner">
+                  <img src="images/projects/starling-behaviour/chart-models.png"
+                       alt="Bar chart of precision and recall on the test set for four models: final model 0.88 and 0.91, Model B 0.89 and 0.82, Model A 0.76 and 0.81, untuned COCO model 0.64 and 0.62, with a dashed line at 85%"
+                       loading="lazy" onerror="this.classList.add('is-missing')">
+                </div>
+                <span class="media-label">chart-models.png</span>
+              </div>
+              <figcaption><b>Figure 6.</b> Precision and recall of each model on the test set.</figcaption>
+            </figure>
+
             <p>
               In adverse conditions, F1 was 0.859, compared with 0.910 in clear conditions. This 5.1-point gap
               narrowly exceeds the predicted 5 points, so the second prediction was not supported. Yet this
@@ -327,7 +498,7 @@
 
             <div class="table-wrap">
               <table>
-                <caption><b>Table 1.</b> Detection results by condition.</caption>
+                <caption><b>Table 2.</b> Detection results by condition.</caption>
                 <thead>
                   <tr>
                     <th><span class="sr-only">Set</span></th>
@@ -346,19 +517,90 @@
               </table>
             </div>
 
+            <h3>6.2 Event detection</h3>
             <p>
-              Arrival and departure detection was first tested on validation footage, where it reliably
-              identified arrivals and departures. Evaluation on test footage is in progress.
+              The 24 event clips contained a total of 85 manually noted events, with 42 arrivals and 43
+              departures, totalling 41 complete visits. Arrivals resulted with an F1 score of 0.86, with a
+              confidence interval of 0.69–0.99, while departures had an F1 score of 0.87 with a confidence
+              interval of 0.77–0.97. These values narrowly support the prediction that arrivals and departures
+              will be detected above 85%.
+            </p>
+            <p>
+              Timing of events was only tested on detected events, as stated in P2. 70 of 70 detected events
+              were determined to be within two seconds, therefore being 100% accurate, supporting this
+              prediction.
+            </p>
+            <p>
+              F1 for clear conditions was found to be 0.912, while the adverse condition F1 was 0.807. This
+              resulted in a 10.5-point percentage difference, not supporting P3. A total of 70.7% of visits
+              were accurately measured and recorded, therefore not supporting the prediction of 85% of visits
+              within four seconds (P4); 12 of 41 visits failed due to either missing an arrival or departure.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <caption><b>Table 3.</b> Hypothesis and predictions, and whether each was supported.</caption>
+                <thead>
+                  <tr>
+                    <th><span class="sr-only">Prediction</span></th>
+                    <th>Predicted</th>
+                    <th>Result</th>
+                    <th>Supported</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>H1</td><td>Precision and recall both above 85%</td><td>0.88 and 0.91</td><td>Yes</td></tr>
+                  <tr><td>Detection</td><td>Adverse F1 within 5 points of clear</td><td>5.1 points</td><td>No (narrowly)</td></tr>
+                  <tr><td>P1</td><td>Arrival and departure F1 above 85%</td><td>0.86 and 0.87</td><td>Yes</td></tr>
+                  <tr><td>P2</td><td>Timestamps within 2 s for 85% of detected events</td><td>70 of 70</td><td>Yes</td></tr>
+                  <tr><td>P3</td><td>Adverse event F1 within 5 points of clear</td><td>10.5 points</td><td>No</td></tr>
+                  <tr><td>P4</td><td>Visit length within 4 s for 85% of visits</td><td>70.7%</td><td>No</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="discussion" class="fade">
+            <span class="section-num">07</span>
+            <h2>Discussion</h2>
+            <p>
+              Looking at both the detection model and event detection together, the system was able to detect
+              starlings and timestamp nest visits with most measures at or above 85%, with adverse conditions
+              being the main challenge. P3 and P4 are opposed because of missed detections, rather than timing
+              errors, particularly within adverse footage.
+            </p>
+            <p>
+              The 85% benchmark used in this study was set below the 90%–95% rates reported in comparable
+              wildlife detection studies (Chalmers et al., 2025; Mitterwallner et al., 2024), as European
+              starlings are smaller, faster, and more easily occluded. The precision and recall rates of this
+              study, being 88% and 91% respectively, show that computer vision still functions at a high level
+              in these more difficult scenarios. While earlier related work focused on detection alone
+              (Mitterwallner et al., 2024), this study combined model detection with an event-based monitoring
+              system for European starlings, allowing for two processes within wildlife study to be analyzed at
+              once.
+            </p>
+            <p>
+              What these findings show in regard to practical use is that a computer vision system for
+              detecting European starlings is feasible, and accurate for given use cases. In the system&rsquo;s
+              current form, it could be used to reduce the manual review of footage required in nesting bird
+              studies, while further training on adverse conditions, alongside testing on different species and
+              locations, could extend its use.
             </p>
           </section>
 
           <section id="future-work" class="fade">
-            <span class="section-num">06</span>
+            <span class="section-num">08</span>
             <h2>Limitations &amp; future work</h2>
             <p>
               The system was only tested on a single species at one site, so its performance on other species
-              or locations is unknown. Future work includes adding more training footage from adverse
+              or locations is unknown. Event evaluation was also limited to 24 clips, resulting in large
+              confidence intervals. Future work includes adding more training footage from adverse
               conditions and testing the system on footage from new seasons and sites.
+            </p>
+            <p>
+              With how the system functions now, it requires pre-recorded video or frames to be able to make
+              predictions; further work could apply the same strategies or directly port this system to
+              functioning live at a nest box.
             </p>
             <p>
               The results of this project are promising, as they suggest that the same strategies could be
@@ -366,11 +608,22 @@
             </p>
           </section>
 
+          <section id="acknowledgements" class="fade">
+            <span class="section-num">Acknowledgements</span>
+            <p>
+              I would like to thank Jason Madar for supervising this project, Eunice Chin and Derek Howell for
+              their guidance as course instructors, and Tony Williams and the members of the Williams Lab at
+              Simon Fraser University for providing the starling footage.
+            </p>
+          </section>
+
           <section id="references" class="references fade">
             <span class="section-num">References</span>
             <ol>
               <li>Chalmers, C., Fergus, P., Wich, S., Longmore, S. N., Walsh, N. D., Oliver, L., Warrington, J., Quinlan, J., &amp; Appleby, K. (2025). AI-Driven Real-Time Monitoring of Ground-Nesting Birds: A Case Study on Curlew Detection Using YOLOv10. <i>Remote Sensing</i>, <i>17</i>(5), 769. <a href="https://doi.org/10.3390/rs17050769" target="_blank" rel="noopener">https://doi.org/10.3390/rs17050769</a></li>
+              <li>Efron, B., &amp; Tibshirani, R. J. (1994). <i>An Introduction to the Bootstrap</i> (0 ed.). Chapman and Hall/CRC. <a href="https://doi.org/10.1201/9780429246593" target="_blank" rel="noopener">https://doi.org/10.1201/9780429246593</a></li>
               <li>Jin, S., RoyChowdhury, A., Jiang, H., Singh, A., Prasad, A., Chakraborty, D., &amp; Learned-Miller, E. (2018). Unsupervised Hard Example Mining from Videos for Improved Object Detection. In V. Ferrari, M. Hebert, C. Sminchisescu, &amp; Y. Weiss (Eds.), <i>Computer Vision – ECCV 2018</i> (pp. 316–333). Springer International Publishing. <a href="https://doi.org/10.1007/978-3-030-01261-8_19" target="_blank" rel="noopener">https://doi.org/10.1007/978-3-030-01261-8_19</a></li>
+              <li>Jocher, G., &amp; Qiu, J. (2024). <i>Ultralytics YOLO11</i> (Version 11.0.0) [Computer software]. <a href="https://github.com/ultralytics/ultralytics" target="_blank" rel="noopener">https://github.com/ultralytics/ultralytics</a></li>
               <li>Liu, D., Oczak, M., Maschat, K., Baumgartner, J., Pletzer, B., He, D., &amp; Norton, T. (2020). A computer vision-based method for spatial-temporal action recognition of tail-biting behaviour in group-housed pigs. <i>Biosystems Engineering</i>, <i>195</i>, 27–41. <a href="https://doi.org/10.1016/j.biosystemseng.2020.04.007" target="_blank" rel="noopener">https://doi.org/10.1016/j.biosystemseng.2020.04.007</a></li>
               <li>Liu, W., Ren, G., Yu, R., Guo, S., Zhu, J., &amp; Zhang, L. (2022). Image-Adaptive YOLO for Object Detection in Adverse Weather Conditions. <i>Proceedings of the AAAI Conference on Artificial Intelligence</i>, <i>36</i>(2), 1792–1800. <a href="https://doi.org/10.1609/aaai.v36i2.20072" target="_blank" rel="noopener">https://doi.org/10.1609/aaai.v36i2.20072</a></li>
               <li>Mitterwallner, V., Peters, A., Edelhoff, H., Mathes, G., Nguyen, H., Peters, W., Heurich, M., &amp; Steinbauer, M. J. (2024). Automated visitor and wildlife monitoring with camera traps and machine learning. <i>Remote Sensing in Ecology and Conservation</i>, <i>10</i>(2), 236–247. <a href="https://doi.org/10.1002/rse2.367" target="_blank" rel="noopener">https://doi.org/10.1002/rse2.367</a></li>
@@ -379,6 +632,8 @@
               <li>Ralph, C. J., Droege, S., &amp; Sauer, J. R. (1995). Managing and Monitoring Birds Using Point Counts: Standards and Applications. In <i>Monitoring Bird Populations by Point Counts</i> (pp. 161–181). Pacific Southwest Research Station.</li>
               <li>Roy, A. M., Bhaduri, J., Kumar, T., &amp; Raj, K. (2022). <i>A Computer Vision-Based Object Localization Model for Endangered Wildlife Detection</i> (SSRN Scholarly Paper No. 4315295). Social Science Research Network. <a href="https://doi.org/10.2139/ssrn.4315295" target="_blank" rel="noopener">https://doi.org/10.2139/ssrn.4315295</a></li>
               <li>Singla, N. (2014). Motion Detection Based on Frame Difference Method. <i>International Journal of Information &amp; Computation Technology</i>, <i>4</i>(15).</li>
+              <li>Ultralytics. (2023, November 12). <i>COCO Detection Dataset: 80 Classes, Download and YOLO Training</i>. Ultralytics Docs. <a href="https://docs.ultralytics.com/datasets/detect/coco" target="_blank" rel="noopener">https://docs.ultralytics.com/datasets/detect/coco</a></li>
+              <li>Ultralytics. (2026, June 15). <i>YOLOv5 Training Tips</i>. Ultralytics Docs. <a href="https://docs.ultralytics.com/yolov5/tutorials/tips-for-best-training-results" target="_blank" rel="noopener">https://docs.ultralytics.com/yolov5/tutorials/tips-for-best-training-results</a></li>
             </ol>
           </section>
 
